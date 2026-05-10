@@ -71,10 +71,12 @@
             text-align: center;
             z-index: 10;
             overflow: hidden;
+            padding: 0 1rem;
         }
 
         .hero-title {
-            font-size: 5rem;
+            font-size: 4rem;
+            line-height: 1.1;
             color: var(--primary-color);
             text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
             opacity: 0;
@@ -83,14 +85,27 @@
 
         @media (min-width: 768px) {
             .hero-title {
+                font-size: 6rem;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .hero-title {
                 font-size: 8rem;
             }
         }
 
         .hero-subtitle {
-            font-size: 1.5rem;
+            font-size: 1.2rem;
             margin-top: 1rem;
             opacity: 0;
+            padding: 0 1rem;
+        }
+
+        @media (min-width: 768px) {
+            .hero-subtitle {
+                font-size: 1.5rem;
+            }
         }
 
         .scroll-indicator {
@@ -111,18 +126,31 @@
 
         /* Message Cards Section */
         .messages-section {
-            padding: 5rem 2rem;
+            padding: 4rem 1.25rem;
             position: relative;
             z-index: 10;
             background: linear-gradient(to bottom, var(--bg-color), white);
         }
 
+        @media (min-width: 768px) {
+            .messages-section {
+                padding: 5rem 2rem;
+            }
+        }
+
         .card-container {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
             max-width: 1200px;
             margin: 0 auto;
+        }
+
+        @media (min-width: 768px) {
+            .card-container {
+                gap: 2rem;
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            }
         }
 
         .message-card {
@@ -166,7 +194,8 @@
 
         /* Interactive Flower Section */
         .flower-section {
-            height: 80vh;
+            min-height: 80vh;
+            padding: 4rem 1rem;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -177,8 +206,10 @@
         }
 
         .flower-svg {
-            width: 300px;
-            height: 300px;
+            width: 100%;
+            max-width: 300px;
+            height: auto;
+            aspect-ratio: 1 / 1;
             cursor: pointer;
         }
 
@@ -193,9 +224,17 @@
 
         .flower-text {
             margin-top: 2rem;
-            font-size: 2rem;
+            font-size: 1.5rem;
+            text-align: center;
+            padding: 0 1rem;
             color: var(--primary-color);
             opacity: 0;
+        }
+
+        @media (min-width: 768px) {
+            .flower-text {
+                font-size: 2rem;
+            }
         }
 
         /* Footer */
@@ -277,9 +316,9 @@
 
     <!-- Messages Section -->
     <section class="messages-section" id="messages">
-        <div class="text-center mb-12">
-            <h2 class="text-4xl md:text-5xl text-red-500 mb-4 cursive">Reasons Why I Love You</h2>
-            <div class="w-24 h-1 bg-red-300 mx-auto rounded-full"></div>
+        <div class="text-center mb-10 md:mb-12">
+            <h2 class="text-4xl md:text-5xl text-red-500 mb-4 cursive px-4">Reasons Why I Love You</h2>
+            <div class="w-20 md:w-24 h-1 bg-red-300 mx-auto rounded-full"></div>
         </div>
 
         <div class="card-container">
