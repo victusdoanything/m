@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Mother's Day</title>
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Anime.js for complex animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    
+    <style>
+        :root {
+            --primary-color: #ff4d6d;
+            --secondary-color: #ffb3c1;
+            --text-color: #590d22;
+            --bg-color: #fff0f3;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, .cursive {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        /* Heart Animation Container */
+        #heart-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .floating-heart {
+            position: absolute;
+            color: var(--secondary-color);
+            opacity: 0.6;
+            animation: floatUp infinite linear;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(0.5) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% { transform: translateY(-10vh) scale(1.5) rotate(360deg); opacity: 0; }
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            z-index: 10;
+            overflow: hidden;
+        }
+
+        .hero-title {
+            font-size: 5rem;
+            color: var(--primary-color);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            opacity: 0;
+            transform: translateY(50px);
+        }
+
+        @media (min-width: 768px) {
+            .hero-title {
+                font-size: 8rem;
+            }
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            margin-top: 1rem;
+            opacity: 0;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            animation: bounce 2s infinite;
+            color: var(--primary-color);
+            font-size: 2rem;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-20px); }
+            60% { transform: translateY(-10px); }
+        }
+
+        /* Message Cards Section */
+        .messages-section {
+            padding: 5rem 2rem;
+            position: relative;
+            z-index: 10;
+            background: linear-gradient(to bottom, var(--bg-color), white);
+        }
+
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .message-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(255, 77, 109, 0.1);
+            transform: translateY(50px);
+            opacity: 0;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .message-card:hover {
+            transform: translateY(-10px) !important; /* Override animejs initial transform */
+            box-shadow: 0 15px 40px rgba(255, 77, 109, 0.2);
+        }
+
+        .message-card::before {
+            content: '\f004';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            font-size: 5rem;
+            color: var(--bg-color);
+            z-index: 0;
+            transition: color 0.3s ease;
+        }
+
+        .message-card:hover::before {
+            color: var(--secondary-color);
+        }
+
+        .message-card p, .message-card h3 {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Interactive Flower Section */
+        .flower-section {
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-color: white;
+            position: relative;
+            z-index: 10;
+        }
+
+        .flower-svg {
+            width: 300px;
+            height: 300px;
+            cursor: pointer;
+        }
+
+        .petal {
+            transform-origin: center;
+            transition: transform 0.3s ease;
+        }
+
+        .flower-svg:hover .petal {
+            transform: scale(1.05);
+        }
+
+        .flower-text {
+            margin-top: 2rem;
+            font-size: 2rem;
+            color: var(--primary-color);
+            opacity: 0;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Loader */
+        #loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: var(--bg-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 1s ease;
+        }
+
+        .heart-loader {
+            color: var(--primary-color);
+            font-size: 4rem;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        .hide-loader {
+            opacity: 0;
+            pointer-events: none;
+        }
+        
+        /* Sparkle effect */
+        .sparkle {
+            position: absolute;
+            pointer-events: none;
+            background: radial-gradient(circle, white 0%, rgba(255,255,255,0) 70%);
+            border-radius: 50%;
+            z-index: 100;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Loading Screen -->
+    <div id="loader">
+        <div class="text-center">
+            <i class="fas fa-heart heart-loader"></i>
+            <h2 class="mt-4 text-2xl cursive" style="color: var(--primary-color);">Gathering love...</h2>
+        </div>
+    </div>
+
+    <!-- Background Hearts Container -->
+    <div id="heart-container"></div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <h1 class="hero-title">Happy Mother's Day</h1>
+        <p class="hero-subtitle">To the woman who gave me everything.</p>
+        <div class="mt-8 opacity-0" id="hero-btn-container">
+            <button onclick="createSparkles(event); scrollToSection('messages')" class="bg-red-400 hover:bg-red-500 text-white font-bold py-3 px-8 rounded-full shadow-lg transition transform hover:scale-105 active:scale-95">
+                <i class="fas fa-envelope-open-text mr-2"></i> Open Message
+            </button>
+        </div>
+        <i class="fas fa-chevron-down scroll-indicator" onclick="scrollToSection('messages')"></i>
+    </section>
+
+    <!-- Messages Section -->
+    <section class="messages-section" id="messages">
+        <div class="text-center mb-12">
+            <h2 class="text-4xl md:text-5xl text-red-500 mb-4 cursive">Reasons Why I Love You</h2>
+            <div class="w-24 h-1 bg-red-300 mx-auto rounded-full"></div>
+        </div>
+
+        <div class="card-container">
+            <!-- Card 1 -->
+            <div class="message-card">
+                <h3 class="text-2xl font-semibold mb-3 text-red-400"><i class="fas fa-star mr-2"></i>Unconditional Love</h3>
+                <p class="text-gray-600 leading-relaxed">
+                    No matter what mistakes I make or how far I wander, your love remains a constant, unwavering light guiding me home. You've taught me the true meaning of loving without limits.
+                </p>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="message-card">
+                <h3 class="text-2xl font-semibold mb-3 text-red-400"><i class="fas fa-shield-heart mr-2"></i>Endless Strength</h3>
+                <p class="text-gray-600 leading-relaxed">
+                    I have watched you face challenges with grace and resilience that I can only hope to emulate. Your strength is the foundation upon which our family stands secure.
+                </p>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="message-card">
+                <h3 class="text-2xl font-semibold mb-3 text-red-400"><i class="fas fa-hand-holding-heart mr-2"></i>Boundless Patience</h3>
+                <p class="text-gray-600 leading-relaxed">
+                    Thank you for the countless times you listened when I needed to talk, guided me when I was lost, and stood by patiently while I figured things out on my own.
+                </p>
+            </div>
+
+             <!-- Card 4 -->
+            <div class="message-card">
+                <h3 class="text-2xl font-semibold mb-3 text-red-400"><i class="fas fa-sun mr-2"></i>Warmth & Comfort</h3>
+                <p class="text-gray-600 leading-relaxed">
+                    Your hugs are the best medicine, and your smile can light up the darkest days. Home isn't a place; it's wherever you are.
+                </p>
+            </div>
+             <!-- Card 5 -->
+            <div class="message-card">
+                <h3 class="text-2xl font-semibold mb-3 text-red-400"><i class="fas fa-book-open-reader mr-2"></i>My First Teacher</h3>
+                <p class="text-gray-600 leading-relaxed">
+                    You taught me how to walk, how to speak, and more importantly, how to be kind. Every good quality I have, I learned from watching you.
+                </p>
+            </div>
+             <!-- Card 6 -->
+            <div class="message-card">
+                <h3 class="text-2xl font-semibold mb-3 text-red-400"><i class="fas fa-gem mr-2"></i>Simply Being You</h3>
+                <p class="text-gray-600 leading-relaxed">
+                    Beyond everything you do for me, I love you simply for who you are—a beautiful, intelligent, and remarkable woman. I'm so proud to call you my mother.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Flower Section -->
+    <section class="flower-section">
+        <h2 class="text-3xl md:text-4xl text-center mb-8 cursive" style="color: var(--text-color);">Click the flower to bloom...</h2>
+        
+        <svg class="flower-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" onclick="bloomFlower(this)">
+            <!-- Stem -->
+            <path d="M 50 50 Q 40 75 50 100" stroke="#16a34a" stroke-width="3" fill="none" class="stem" stroke-dasharray="100" stroke-dashoffset="100"/>
+            
+            <!-- Leaves -->
+            <path d="M 50 75 Q 30 65 25 75 Q 35 85 50 75" fill="#4ade80" class="leaf" transform="scale(0)" transform-origin="50 75"/>
+            <path d="M 50 85 Q 70 75 75 85 Q 65 95 50 85" fill="#4ade80" class="leaf" transform="scale(0)" transform-origin="50 85"/>
+            
+            <!-- Petals (Multi-layered realistic shape) -->
+            <g class="petals-group" transform="scale(0)" transform-origin="50 50">
+                <!-- Outer Layer -->
+                <g fill="var(--primary-color)">
+                    <path d="M 50 50 C 35 25 35 5 50 5 C 65 5 65 25 50 50" class="petal" transform="rotate(0 50 50)"/>
+                    <path d="M 50 50 C 35 25 35 5 50 5 C 65 5 65 25 50 50" class="petal" transform="rotate(45 50 50)"/>
+                    <path d="M 50 50 C 35 25 35 5 50 5 C 65 5 65 25 50 50" class="petal" transform="rotate(90 50 50)"/>
+                    <path d="M 50 50 C 35 25 35 5 50 5 C 65 5 65 25 50 50" class="petal" transform="rotate(135 50 50)"/>
+                    <path d="M 50 50 C 35 25 35 5 50 5 C 65 5 65 25 50 50" class="petal" transform="rotate(180 50 50)"/>
+                    <path d="M 50 50 C 35 25 35 5 50 5 C 65 5 65 25 50 50" class="petal" transform="rotate(225 50 50)"/>
+                    <path d="M 50 50 C 35 25 35 5 50 5 C 65 5 65 25 50 50" class="petal" transform="rotate(270 50 50)"/>
+                    <path d="M 50 50 C 35 25 35 5 50 5 C 65 5 65 25 50 50" class="petal" transform="rotate(315 50 50)"/>
+                </g>
+                <!-- Inner Layer -->
+                <g fill="var(--secondary-color)">
+                    <path d="M 50 50 C 42 35 42 20 50 15 C 58 20 58 35 50 50" class="petal" transform="rotate(22.5 50 50)"/>
+                    <path d="M 50 50 C 42 35 42 20 50 15 C 58 20 58 35 50 50" class="petal" transform="rotate(67.5 50 50)"/>
+                    <path d="M 50 50 C 42 35 42 20 50 15 C 58 20 58 35 50 50" class="petal" transform="rotate(112.5 50 50)"/>
+                    <path d="M 50 50 C 42 35 42 20 50 15 C 58 20 58 35 50 50" class="petal" transform="rotate(157.5 50 50)"/>
+                    <path d="M 50 50 C 42 35 42 20 50 15 C 58 20 58 35 50 50" class="petal" transform="rotate(202.5 50 50)"/>
+                    <path d="M 50 50 C 42 35 42 20 50 15 C 58 20 58 35 50 50" class="petal" transform="rotate(247.5 50 50)"/>
+                    <path d="M 50 50 C 42 35 42 20 50 15 C 58 20 58 35 50 50" class="petal" transform="rotate(292.5 50 50)"/>
+                    <path d="M 50 50 C 42 35 42 20 50 15 C 58 20 58 35 50 50" class="petal" transform="rotate(337.5 50 50)"/>
+                </g>
+            </g>
+            <!-- Center -->
+            <circle cx="50" cy="50" r="0" fill="#f59e0b" class="flower-center-bg" />
+            <circle cx="50" cy="50" r="0" fill="#fbbf24" class="flower-center-fg" />
+        </svg>
+
+        <div class="flower-text cursive" id="flowerText">
+            I love you more than words can say! ❤️
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p class="text-lg">Made with <i class="fas fa-heart text-white animate-pulse"></i> for Mom by VICTUS</p>
+    </footer>
+
+    <script>
+        // Wait for window load to remove loader and start animations
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loader').classList.add('hide-loader');
+                initHeroAnimations();
+                generateFloatingHearts();
+            }, 1500); // Artificial delay to show loader
+        });
+
+        // Smooth scrolling helper
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Hero Animations using Anime.js
+        function initHeroAnimations() {
+            const tl = anime.timeline({
+                easing: 'easeOutExpo',
+            });
+
+            tl.add({
+                targets: '.hero-title',
+                translateY: [50, 0],
+                opacity: [0, 1],
+                duration: 1500,
+                delay: 500
+            })
+            .add({
+                targets: '.hero-subtitle',
+                translateY: [20, 0],
+                opacity: [0, 1],
+                duration: 1000,
+            }, '-=1000')
+            .add({
+                targets: '#hero-btn-container',
+                translateY: [20, 0],
+                opacity: [0, 1],
+                duration: 800,
+            }, '-=800')
+            .add({
+                targets: '.scroll-indicator',
+                opacity: [0, 1],
+                duration: 800,
+            }, '-=500');
+        }
+
+        // Scroll animations for cards
+        const observeCards = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    anime({
+                        targets: entry.target,
+                        translateY: [50, 0],
+                        opacity: [0, 1],
+                        duration: 800,
+                        easing: 'easeOutQuad',
+                        delay: anime.stagger(150) // Stagger effect
+                    });
+                    observeCards.unobserve(entry.target); // Only animate once
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.message-card').forEach(card => {
+            observeCards.observe(card);
+        });
+
+        // Generate floating background hearts
+        function generateFloatingHearts() {
+            const container = document.getElementById('heart-container');
+            const heartIcons = ['fa-heart', 'fa-heart-crack', 'fa-star']; // Mix of icons for variety
+            const colors = ['#ffb3c1', '#ff8fa3', '#ff4d6d', '#ffccd5'];
+
+            for (let i = 0; i < 30; i++) {
+                const heart = document.createElement('i');
+                // Randomly assign class for fa-solid or fa-regular
+                const type = Math.random() > 0.5 ? 'fa-solid' : 'fa-regular';
+                heart.className = `${type} fa-heart floating-heart`;
+                
+                // Randomize properties
+                const size = Math.random() * 20 + 10; // 10px to 30px
+                const left = Math.random() * 100; // 0% to 100%
+                const delay = Math.random() * 10; // 0s to 10s
+                const duration = Math.random() * 10 + 10; // 10s to 20s
+                const color = colors[Math.floor(Math.random() * colors.length)];
+
+                heart.style.fontSize = `${size}px`;
+                heart.style.left = `${left}vw`;
+                heart.style.animationDelay = `${delay}s`;
+                heart.style.animationDuration = `${duration}s`;
+                heart.style.color = color;
+
+                container.appendChild(heart);
+            }
+        }
+
+        // Interactive Flower Bloom Animation
+        let isBloomed = false;
+        function bloomFlower(svgElement) {
+            if (isBloomed) return;
+            isBloomed = true;
+
+            // Animate stem drawing
+            anime({
+                targets: '.stem',
+                strokeDashoffset: [100, 0],
+                easing: 'easeInOutSine',
+                duration: 1500,
+            });
+
+            // Animate leaves growing
+            anime({
+                targets: '.leaf',
+                scale: [0, 1],
+                easing: 'easeOutElastic(1, .8)',
+                duration: 1000,
+                delay: 1000
+            });
+
+            // Animate petals expanding
+            anime({
+                targets: '.petals-group',
+                scale: [0, 1],
+                easing: 'easeOutElastic(1, .5)',
+                duration: 1500,
+                delay: 1500
+            });
+
+            // Animate center appearing
+            anime({
+                targets: '.flower-center-bg',
+                r: [0, 10],
+                easing: 'easeOutElastic(1, .8)',
+                duration: 800,
+                delay: 2500
+            });
+
+            anime({
+                targets: '.flower-center-fg',
+                r: [0, 6],
+                easing: 'easeOutElastic(1, .8)',
+                duration: 800,
+                delay: 2600
+            });
+
+            // Show hidden text
+            anime({
+                targets: '#flowerText',
+                opacity: [0, 1],
+                translateY: [20, 0],
+                easing: 'easeOutQuad',
+                duration: 1000,
+                delay: 3000
+            });
+            
+            // Create sparkles around the flower
+            setTimeout(() => {
+                const rect = svgElement.getBoundingClientRect();
+                const centerX = rect.left + rect.width / 2;
+                const centerY = rect.top + rect.height / 2;
+                
+                for(let i = 0; i < 20; i++) {
+                    createSparkleAt(centerX, centerY);
+                }
+            }, 2500);
+        }
+        
+        // Sparkle effect on click
+        function createSparkles(e) {
+            for(let i=0; i<10; i++) {
+                createSparkleAt(e.clientX, e.clientY);
+            }
+        }
+        
+        function createSparkleAt(x, y) {
+            const sparkle = document.createElement('div');
+            sparkle.classList.add('sparkle');
+            
+            // Random size and color variation
+            const size = Math.random() * 10 + 5;
+            sparkle.style.width = `${size}px`;
+            sparkle.style.height = `${size}px`;
+            
+            // Initial position
+            sparkle.style.left = `${x - size/2}px`;
+            sparkle.style.top = `${y - size/2}px`;
+            
+            document.body.appendChild(sparkle);
+            
+            // Animate sparkle outward and fade
+            const angle = Math.random() * Math.PI * 2;
+            const velocity = Math.random() * 50 + 20;
+            const tx = Math.cos(angle) * velocity;
+            const ty = Math.sin(angle) * velocity;
+            
+            anime({
+                targets: sparkle,
+                translateX: tx,
+                translateY: ty,
+                opacity: [1, 0],
+                scale: [1, 0],
+                duration: Math.random() * 500 + 500,
+                easing: 'easeOutExpo',
+                complete: () => {
+                    sparkle.remove();
+                }
+            });
+        }
+        
+        // Add sparkles on generic clicks too
+        document.addEventListener('click', (e) => {
+            // Don't trigger if clicking on the open message button to avoid double sparkles
+            if(!e.target.closest('button')) {
+                 createSparkleAt(e.clientX, e.clientY);
+                 createSparkleAt(e.clientX + Math.random()*20-10, e.clientY + Math.random()*20-10);
+            }
+        });
+
+    </script>
+</body>
+</html>
